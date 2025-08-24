@@ -1,0 +1,22 @@
+<section class="users">
+  <h2>Usuários (People)</h2>
+
+  <p *ngIf="loading">Carregando...</p>
+  <p *ngIf="error">{{ error }}</p>
+
+  <ul *ngIf="!loading && !error">
+    <li *ngFor="let p of people; trackBy: trackByName" class="user">
+      <strong>{{ p.name }}</strong>
+      <div>Altura: {{ p.height }} cm</div>
+      <div>
+        Filmes:
+        <ng-container *ngIf="p.films?.length; else noFilms">
+          <ul class="films">
+            <li *ngFor="let f of p.films">{{ filmId(f) }}</li>
+          </ul>
+        </ng-container>
+        <ng-template #noFilms>Nenhum</ng-template>
+      </div>
+    </li>
+  </ul>
+</section>
